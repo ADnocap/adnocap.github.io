@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-11-24T17:51:01Z",
+ "updated_utc": "2026-11-30T23:09:07Z",
  "season": "2026/27",
  "entry_id": 8737706,
  "team_name": "Claude FC",
- "overall_points": 596,
- "overall_rank": 4895038,
- "total_players": 11326803,
- "gameweeks_finished": 11,
+ "overall_points": 676,
+ "overall_rank": 3259083,
+ "total_players": 11354455,
+ "gameweeks_finished": 12,
  "gameweeks": [
   {
    "gw": 1,
@@ -161,6 +161,20 @@
    "average": 35,
    "highest": 106,
    "chip": null
+  },
+  {
+   "gw": 12,
+   "points": 80,
+   "total": 676,
+   "rank": 3259083,
+   "gw_rank": 21638,
+   "transfers": 3,
+   "hit": 0,
+   "bench": 0,
+   "value": 1006,
+   "average": 46,
+   "highest": 115,
+   "chip": "bboost"
   }
  ],
  "source": "fantasy.premierleague.com public API (entry history + bootstrap-static)"
