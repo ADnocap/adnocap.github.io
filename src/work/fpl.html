@@ -21,7 +21,7 @@ extra_scripts: live.js
 
 <h2 id="tracker">Season tracker</h2>
 <p>Each week the models propose the transfers, lineup, captain and bench order. I review the plan, and the reviewed plan is what goes onto the entry. Any gameweek where the entry departs from the optimiser's recommendation gets a note under the tracker.</p>
-<p class="small">Entry <span id="fpl-team"></span>, season <span id="fpl-season"></span>. Refreshed <span id="fpl-updated" class="num"></span> by a scheduled job that reads the public FPL API. I don't edit it by hand. <span id="fpl-error" hidden>The live data couldn't be loaded, so the table below may be empty.</span></p>
+<p class="small">Entry <span id="fpl-team"></span>, season <span id="fpl-season"></span>. Last updated <span id="fpl-updated" class="num"></span>. A scheduled job reads the public FPL API several times a day and adds a gameweek once its points are final. I don't edit it by hand. <span id="fpl-error" hidden>The live data couldn't be loaded, so the table below may be empty.</span></p>
 <div class="stats">
   <div class="stat"><span class="v" id="fpl-points"></span><span class="l">total points after <span id="fpl-gws"></span> gameweeks</span></div>
   <div class="stat"><span class="v" id="fpl-rank"></span><span class="l">overall rank among <span id="fpl-players"></span> managers</span></div>

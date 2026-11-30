@@ -2,8 +2,10 @@ name: Refresh FPL tracker
 
 on:
   schedule:
-    # Tuesdays 06:15 UTC, after the weekend gameweek has settled (bonus points are final by Monday night)
-    - cron: "15 6 * * 2"
+    # Four times a day. A gameweek can end on any day (midweek rounds), and GitHub starts scheduled runs hours
+    # late on this repository: the old weekly slot, Tuesday 06:15 UTC, started between 11:23 and 17:50 UTC, so the
+    # page sat two days or more behind. The script rewrites the file only once a gameweek is final.
+    - cron: "23 1,7,13,19 * * *"
   workflow_dispatch:
 
 permissions:

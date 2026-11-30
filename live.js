@@ -1,10 +1,12 @@
 /* live.js — fills charts from JSON files that are refreshed after the page was written
-   (data/fpl.json by a weekly GitHub Action; data/polymarket_pnl.json is a dated snapshot). */
+   (data/fpl.json by a scheduled GitHub Action; data/polymarket_pnl.json is a dated snapshot). */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s);
   const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const num = v => v == null ? "" : v.toLocaleString("en-US");
+  // the game's API names its chips in short codes
+  const CHIPS = { wildcard: "Wildcard", bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit" };
 
   function fplTracker(d) {
     const gws = d.gameweeks || [];
@@ -18,7 +20,7 @@
     const avg = gws.map(g => g.average).filter(v => v != null);
     const ahead = gws.filter(g => g.average != null && g.points > g.average).length;
     $("#fpl-vs-avg").textContent = avg.length ? `${ahead} of ${avg.length}` : "";
-    const cum = gws.reduce((a, g) => a + (g.points || 0), 0), cumAvg = avg.reduce((a, v) => a + v, 0);
+    const cum = gws.reduce((a, g) => a + (g.points || 0) - (g.hit || 0), 0), cumAvg = avg.reduce((a, v) => a + v, 0);
     $("#fpl-cum-diff").textContent = avg.length ? ((cum - cumAvg >= 0 ? "+" : "") + num(cum - cumAvg)) : "";
     // points per gameweek vs the global average
     const j1 = document.createElement("script"); j1.type = "application/json"; j1.id = "fpl-gw-json";
@@ -31,7 +33,7 @@
     document.body.appendChild(j2);
     const h2 = $("#fpl-rank-chart"); if (h2 && window.renderChart) { h2.setAttribute("data-src", "#fpl-rank-json"); window.renderChart(h2); }
     // table
-    const tb = $("#fpl-table tbody"); if (tb) { tb.innerHTML = ""; gws.forEach(g => { const tr = document.createElement("tr"); tr.innerHTML = `<td>GW${g.gw}</td><td class="n" data-h="Points">${g.points}</td><td class="n" data-h="Average">${g.average == null ? "" : g.average}</td><td class="n" data-h="Total">${g.total}</td><td class="n" data-h="Overall rank">${num(g.rank)}</td><td class="n" data-h="Transfers (hit)">${g.transfers}${g.hit ? " (−" + g.hit + ")" : ""}</td><td data-h="Chip">${g.chip || ""}</td>`; tb.appendChild(tr); }); }
+    const tb = $("#fpl-table tbody"); if (tb) { tb.innerHTML = ""; gws.forEach(g => { const tr = document.createElement("tr"); tr.innerHTML = `<td>GW${g.gw}</td><td class="n" data-h="Points">${g.points}</td><td class="n" data-h="Average">${g.average == null ? "" : g.average}</td><td class="n" data-h="Total">${g.total}</td><td class="n" data-h="Overall rank">${num(g.rank)}</td><td class="n" data-h="Transfers (hit)">${g.transfers}${g.hit ? " (−" + g.hit + ")" : ""}</td><td data-h="Chip">${CHIPS[g.chip] || g.chip || ""}</td>`; tb.appendChild(tr); }); }
   }
 
   function polymarketPnl(d) {
@@ -46,7 +48,7 @@
 
   function go() {
     const jobs = [];
-    if ($("#fpl-gw-chart")) jobs.push(fetch("../../data/fpl.json").then(r => r.json()).then(fplTracker).catch(e => { const n = $("#fpl-error"); if (n) n.hidden = false; console.error(e); }));
+    if ($("#fpl-gw-chart")) jobs.push(fetch("../../data/fpl.json", { cache: "no-cache" }).then(r => r.json()).then(fplTracker).catch(e => { const n = $("#fpl-error"); if (n) n.hidden = false; console.error(e); }));
     if ($("#pm-pnl-chart")) jobs.push(fetch("../../data/polymarket_pnl.json").then(r => r.json()).then(polymarketPnl).catch(e => console.error(e)));
     return Promise.all(jobs);
   }
