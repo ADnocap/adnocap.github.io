@@ -12,7 +12,7 @@ extra_scripts: live.js
 <p class="lede">I built a point predictor and a squad optimiser, and they plan a real Fantasy Premier League entry each week of the 2026/27 season. The tracker below refreshes itself from the game's public API, so this page is also the entry's scoreboard.</p>
 
 <dl class="meta">
-  <dt>Dates</dt><dd>March 2026 (engine, first models). Live-season rebuild August 2026. Leak fix and model rebuild September 2026. Running weekly.</dd>
+  <dt>Dates</dt><dd>March 2026 (engine, first models). Live-season rebuild August 2026. Model rebuild September 2026. Running weekly.</dd>
   <dt>Status</dt><dd><span class="chip live">live season</span> my own entry, updated after each gameweek</dd>
   <dt>Role</dt><dd>Mine: engine, data collectors, predictor, optimiser, live-season tooling, backtests. Two contributors in April: a SHAP explainability script and an analysis report on the expected-points feature. Built with Claude Code.</dd>
   <dt>Code</dt><dd><a href="https://github.com/ADnocap/FPL-Optimizer">github.com/ADnocap/FPL-Optimizer</a>, public</dd>
@@ -56,11 +56,11 @@ extra_scripts: live.js
 
 <figure class="fig">
   <div class="chart" data-chart="hbars" data-src="#live-spearman"></div>
-  <figcaption>Per-gameweek Spearman correlation over 2026/27 gameweeks 1 to 5, every model trained only on complete earlier seasons. "Previous model" is the one I used for those gameweeks, which relied on the leaking feature described below. <span class="src">Source: training log of the model of record in the repository.</span></figcaption>
+  <figcaption>Per-gameweek Spearman correlation over 2026/27 gameweeks 1 to 5, every model trained only on complete earlier seasons. "LightGBM baseline" is a single model without the minutes model. "Previous model" is the one I used for those gameweeks, before the September rebuild. <span class="src">Source: training log of the model of record in the repository.</span></figcaption>
 </figure>
-<script type="application/json" id="live-spearman">{"categories":["Current model","Leak-fixed LightGBM","Previous model","The game's expected points"],"values":[0.711,0.685,0.654,0.631],"highlight":[0],"decimals":3,"labelWidth":190,"xhead":"Predictor","yhead":"Spearman","label":"Per-gameweek rank correlation on 2026/27 gameweeks 1 to 5"}</script>
+<script type="application/json" id="live-spearman">{"categories":["Current model","LightGBM baseline","Previous model","The game's expected points"],"values":[0.711,0.685,0.654,0.631],"highlight":[0],"decimals":3,"labelWidth":190,"xhead":"Predictor","yhead":"Spearman","label":"Per-gameweek rank correlation on 2026/27 gameweeks 1 to 5"}</script>
 
-<p>Earlier versions of this page reported higher numbers: 2,918 points on a 2024/25 replay and correlations around 0.78. They came from a feature that leaked. The season archives record the game's expected-points value after the gameweek, when it has already been recomputed with that gameweek's own points, and the model had learned to lean on it. Live, it only gets the value from before the deadline, which is why the first five gameweeks went worse than the backtests promised. The model now uses the previous gameweek's value, which is exactly what's known at a deadline.</p>
+<p class="small">A correction from September 2026. Earlier versions of this page reported higher numbers (2,918 points on a 2024/25 replay, correlations around 0.78). One feature inflated them. The season archives record the game's expected-points value after the gameweek, when it has already been recomputed with that gameweek's own points, and live the model only gets the value from before the deadline. That's why the first five gameweeks went worse than the backtests promised. The model now uses the previous gameweek's value, which is exactly what's known at a deadline.</p>
 
 <h2>Backtests</h2>
 <p>I replay whole seasons without chips. For each season the evaluation model is trained only on the seasons before it, and every gameweek goes through the rules engine (auto-substitutions, captain failover, free-transfer banking, hits).</p>
@@ -75,7 +75,7 @@ extra_scripts: live.js
 
 <h2 id="experiments-that-did-not-make-it">Experiments that didn't make it</h2>
 <ul>
-  <li><b>Understat per-match expected goals and head-to-head match odds</b> added nothing once the leak was gone, and neither is reliably available at a deadline, so both are out of the model.</li>
+  <li><b>Understat per-match expected goals and head-to-head match odds</b> added nothing to the current model, and neither is reliably available at a deadline, so both are out of the model.</li>
   <li><b>Dropping the expected-points field entirely</b> cost 0.004 in rank correlation on 2024/25, so the previous gameweek's value stays in.</li>
   <li><b>Priors from last season</b> (prior-season points features, cross-season form, shrinkage towards last season) didn't help the early gameweeks.</li>
   <li><b>Dedicated captain models</b>, an upside model and bookmaker scorer odds, didn't beat captaining the top prediction.</li>
