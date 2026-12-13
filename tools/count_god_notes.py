@@ -11,15 +11,15 @@ import csv, collections, pathlib, re, sys
 B = chr(92)  # backslash, kept out of the regex literals below
 DEFAULT = pathlib.Path("D:/ai-job-search/study/god_notes")
 
+# Section numbers of Version 7.0 (13 Dec 2026): linear algebra is sections 6 to 12, derivatives 19 to 26.
 PARTS = [
     ("I. Probability and games", ["1", "2", "3"]),
     ("II. Statistics and regression", ["4", "5"]),
-    ("III. Linear algebra and calculus", ["6", "7"]),
-    ("IV. Machine learning and deep learning", ["8", "9"]),
-    ("V. Trading and market structure", ["10", "11", "12", "13", "14", "15"]),
-    ("VI. Derivatives", ["16", "17", "18", "19", "20", "21", "22", "23"]),
-    ("VII. Interview craft", ["24", "25"]),
-    ("VIII. Computer science", ["26"]),
+    ("III. Linear algebra and calculus", ["6", "7", "8", "9", "10", "11", "12", "13"]),
+    ("IV. Machine learning and deep learning", ["14", "15"]),
+    ("V. Trading, portfolios and market making", ["16", "17", "18"]),
+    ("VI. Derivatives", ["19", "20", "21", "22", "23", "24", "25", "26"]),
+    ("VII. Interview craft", ["27", "28"]),
     ("Puzzle classics", ["PZ"]),
 ]
 
