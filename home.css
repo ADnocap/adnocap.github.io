@@ -55,7 +55,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offs
 
 /* bio */
 .bio { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); padding-top: 88px; padding-bottom: 24px; }
-.portrait { display: block; width: 132px; height: 132px; object-fit: cover; border-radius: 3px; filter: grayscale(1) contrast(1.04) brightness(.9); }
+.portrait { display: block; width: 220px; height: 220px; object-fit: cover; border-radius: 3px; filter: grayscale(1) contrast(1.04) brightness(.9); }
 .facts { margin: 0; max-width: 44em; }
 .facts dt { font: 500 13.5px/1.4 var(--f-head); color: var(--muted); margin-top: 22px; }
 .facts dt:first-child { margin-top: 0; }
@@ -159,6 +159,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offs
 }
 @media (max-width: 980px) {
   :root { --side: 200px; }
+  .portrait { width: 168px; height: 168px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); height: auto; }
   .hero-text { align-self: start; padding-top: 48px; padding-bottom: 0; max-width: 640px; }
   .plot { margin-top: 20px; }
@@ -180,7 +181,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offs
   .params b { min-width: 0; }
   .params dd span { display: none; }
   .bio { grid-template-columns: minmax(0, 1fr); padding-top: 56px; row-gap: 24px; }
-  .portrait { width: 96px; height: 96px; }
+  .portrait { width: 140px; height: 140px; }
   .facts dd { font-size: 18px; }
   .facts dt { margin-top: 18px; }
   .work { padding-top: 48px; }
