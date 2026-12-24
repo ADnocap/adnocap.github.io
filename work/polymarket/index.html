@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e18">
 <title>A live trading system on Polymarket · Alexandre Dalban</title>
 <meta name="description" content="Seven months of prediction-market trading my collaborator and I built and ran on Polymarket, December 2025 to June 2026: a Deribit-priced fair value for daily crypto markets, the favourite-press strategy on 15-minute markets, two postmortems and the fail-closed rewrite that came after.">
 <meta property="og:title" content="A live trading system on Polymarket · Alexandre Dalban">
@@ -10,22 +12,26 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adnocap.github.io/work/polymarket/">
 <link rel="canonical" href="https://adnocap.github.io/work/polymarket/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161616'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23fbfbf9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../style.css?v=3c9ce2e7">
-<link rel="preload" href="../../assets/fonts/newsreader-latin-cY9CfjOC.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-zYXzKVEl.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0e18'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23ede8de' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=bb21c1a6">
+<link rel="preload" href="../../assets/fonts/archivo-latin-k3kQo8UD.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/newsreader-latin-cY9AfjOC.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the article</a>
 <header class="site-head">
-  <a class="brand" href="../../">Alexandre Dalban</a>
-  <nav aria-label="Site">
-    <a href="../../#work" aria-current="page">Work</a>
-    <a href="../../notes/">Notes</a>
-    <a href="../../thesis/">Thesis</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="../../">Alexandre Dalban</a>
+    <nav aria-label="Site">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../notes/">Notes</a>
+      <a href="../../thesis/">Thesis</a>
+      <a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a>
+    </nav>
+  </div>
 </header>
-<main class="article">
+<main id="main" class="article">
 <p class="kicker">Work · trading &middot; 24 min read</p>
 <h1>A live trading system on Polymarket</h1>
 <p class="lede">I built this with a collaborator. We ran it on personal capital from December 2025 to June 2026, then wound it down to make room for research. If you only read one section, read the two postmortems.</p>
@@ -306,11 +312,13 @@
 <p>This was a joint project. I wrote most of the research code and most of the production system. My collaborator led two of the strategies, the fill reconciliation and the exchange-API migration. A third contributor worked on the first-generation monitoring pipeline in January. The June rewrite was mine alone. The research procedure and most of the code were written with Claude Code.</p>
 </main>
 <footer class="site-foot">
-  <span>Alexandre Dalban &middot; <a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a></span>
-  <span><a href="https://github.com/ADnocap">GitHub</a> &middot; <a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a> &middot; <a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a></span>
+  <div class="wrap">
+    <span>Alexandre Dalban</span>
+    <nav aria-label="Contact"><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a><a href="https://github.com/ADnocap">GitHub</a><a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a><a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a></nav>
+  </div>
 </footer>
-<script src="../../charts.js?v=3c9ce2e7" defer></script>
-<script src="../../live.js?v=3c9ce2e7" defer></script>
+<script src="../../charts.js?v=bb21c1a6" defer></script>
+<script src="../../live.js?v=bb21c1a6" defer></script>
 <script>(function(){var t=document.querySelector('.toc');if(!t)return;var links=[].slice.call(t.querySelectorAll('a[href^="#"]'));var hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);function on(){var y=window.scrollY+140,cur=hs[0];hs.forEach(function(h){if(h.offsetTop<=y)cur=h;});links.forEach(function(a){a.parentNode.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id);});}window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();})();</script>
 
 </body>

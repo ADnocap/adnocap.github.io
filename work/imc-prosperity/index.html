@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e18">
 <title>IMC Prosperity 4 · Alexandre Dalban</title>
 <meta name="description" content="Our team of three finished 458th of 18,803 in IMC's Prosperity 4 algorithmic trading competition. We built a calibrated market simulator (Rust, written with Claude Code) and an Optuna optimiser with overfitting checks, and wrote up five dead ends.">
 <meta property="og:title" content="IMC Prosperity 4 · Alexandre Dalban">
@@ -10,22 +12,26 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adnocap.github.io/work/imc-prosperity/">
 <link rel="canonical" href="https://adnocap.github.io/work/imc-prosperity/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161616'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23fbfbf9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../style.css?v=3c9ce2e7">
-<link rel="preload" href="../../assets/fonts/newsreader-latin-cY9CfjOC.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-zYXzKVEl.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0e18'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23ede8de' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=bb21c1a6">
+<link rel="preload" href="../../assets/fonts/archivo-latin-k3kQo8UD.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/newsreader-latin-cY9AfjOC.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the article</a>
 <header class="site-head">
-  <a class="brand" href="../../">Alexandre Dalban</a>
-  <nav aria-label="Site">
-    <a href="../../#work" aria-current="page">Work</a>
-    <a href="../../notes/">Notes</a>
-    <a href="../../thesis/">Thesis</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="../../">Alexandre Dalban</a>
+    <nav aria-label="Site">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../notes/">Notes</a>
+      <a href="../../thesis/">Thesis</a>
+      <a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a>
+    </nav>
+  </div>
 </header>
-<main class="article">
+<main id="main" class="article">
 <p class="kicker">Work · competition &middot; 4 min read</p>
 <h1>IMC Prosperity 4</h1>
 <p class="lede">The competition ran for sixteen days over five rounds. Each round we submitted one Python file that traded against the exchange's bots. Our team of three finished 458th of 18,803 teams. The part I'd show is the infrastructure we built to get there.</p>
@@ -45,7 +51,7 @@
 </ol></nav></div>
 
 <figure class="fig wide">
-  <img src="../../assets/fig/imc/finalist_crew.webp" alt="IMC's Prosperity 4 Finalist Crew card for team I am Maximus: ranking 458, P&L 338,701.77 XIRECs." width="1200" height="630" loading="lazy">
+  <img class="on-dark" src="../../assets/fig/imc/finalist_crew.webp" alt="IMC's Prosperity 4 Finalist Crew card for team I am Maximus: ranking 458, P&L 338,701.77 XIRECs." width="1200" height="630" loading="lazy">
   <figcaption>The competition's result card for our team. <span class="src">Source: IMC's participant media kit; the 18,803 team count is <a href="https://prosperity.imc.com/">IMC's</a>.</span></figcaption>
 </figure>
 
@@ -76,7 +82,7 @@
 </div>
 
 <figure class="fig">
-  <img src="../../assets/fig/imc/round4_scorecard.png" alt="Portal scorecard for round 4: position 716, algorithmic result plus 70,320 with a cumulative P&L curve that dips early and recovers, manual result plus 57,684." width="672" height="921" loading="lazy">
+  <img class="on-dark" src="../../assets/fig/imc/round4_scorecard.png" alt="Portal scorecard for round 4: position 716, algorithmic result plus 70,320 with a cumulative P&L curve that dips early and recovers, manual result plus 57,684." width="672" height="921" loading="lazy">
   <figcaption>The round-4 scorecard, our strongest algorithmic round after the reset. It dipped early to about −35,000 and recovered to +70,320 over 10,000 ticks. <span class="src">Source: competition portal screenshot.</span></figcaption>
 </figure>
 
@@ -94,10 +100,12 @@
 <p>We were a team of three, and I wrote about three quarters of the commits. My parts were the simulator refactor and its round-3 and round-5 calibrations (my teammate contributed the round-5 triplet factor model), the Rust/WASM analysis workshop, the optimiser framework, the main trader line for rounds 1 to 3, and the manual-challenge solutions. My teammate led the round-1 bot calibration, the round-4 shipped trader and much of round 5. The backtester and visualiser skeleton came from an open-source release by another team, which we adapted and credit in the repository. All of the Rust and WebAssembly code was written with Claude Code.</p>
 </main>
 <footer class="site-foot">
-  <span>Alexandre Dalban &middot; <a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a></span>
-  <span><a href="https://github.com/ADnocap">GitHub</a> &middot; <a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a> &middot; <a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a></span>
+  <div class="wrap">
+    <span>Alexandre Dalban</span>
+    <nav aria-label="Contact"><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a><a href="https://github.com/ADnocap">GitHub</a><a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a><a href="../../assets/Alexandre_Dalban_CV.pdf">CV</a></nav>
+  </div>
 </footer>
-<script src="../../charts.js?v=3c9ce2e7" defer></script>
+<script src="../../charts.js?v=bb21c1a6" defer></script>
 <script>(function(){var t=document.querySelector('.toc');if(!t)return;var links=[].slice.call(t.querySelectorAll('a[href^="#"]'));var hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);function on(){var y=window.scrollY+140,cur=hs[0];hs.forEach(function(h){if(h.offsetTop<=y)cur=h;});links.forEach(function(a){a.parentNode.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id);});}window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();})();</script>
 
 </body>

@@ -10,7 +10,9 @@ A fragment starts with a small front-matter block:
     section: work | notes | home
     path: work/phantom/          (output directory, index.html is written inside)
     scripts: charts              (optional; comma-separated: charts)
-    extra_scripts: live.js       (optional)
+    extra_scripts: live.js       (optional; deferred scripts from the site root, comma-separated)
+    styles: home.css             (optional; stylesheets from the site root loaded after style.css)
+    nav: Label                   (optional; gives the page a tab in the header)
     -->
 Inside the body, ``<!--rt-->`` (in the kicker) becomes the reading time and ``<!-- toc -->``
 becomes an "On this page" list of the h2 headings when there are at least four of them.
@@ -30,6 +32,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e18">
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
@@ -37,24 +41,30 @@ HEAD = """<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161616'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23fbfbf9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0e18'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23ede8de' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="{rel}style.css?v={ver}">
-{preload}
-<script>(function(){{var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute("data-theme",m[1]);}})();</script>
+{styles}{preload}
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="{skip_href}">{skip_text}</a>
 <header class="site-head">
-  <a class="brand" href="{rel}">{site}</a>
-  <nav aria-label="Site">
-    <a href="{rel}#work"{cur_work}>Work</a>
-{draft_nav}  </nav>
+  <div class="wrap">
+    <a class="brand" href="{rel}">{site}</a>
+    <nav aria-label="Site">
+      <a href="{rel}#work"{cur_work}>Work</a>
+{draft_nav}      <a href="{rel}assets/Alexandre_Dalban_CV.pdf">CV</a>
+    </nav>
+  </div>
 </header>
 """
 
 FOOT = """
 <footer class="site-foot">
-  <span>Alexandre Dalban &middot; <a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a></span>
-  <span><a href="https://github.com/ADnocap">GitHub</a> &middot; <a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a> &middot; <a href="{rel}assets/Alexandre_Dalban_CV.pdf">CV</a></span>
+  <div class="wrap">
+    <span>Alexandre Dalban</span>
+    <nav aria-label="Contact"><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a><a href="https://github.com/ADnocap">GitHub</a><a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a><a href="{rel}assets/Alexandre_Dalban_CV.pdf">CV</a></nav>
+  </div>
 </footer>
 {scripts}
 </body>
@@ -75,10 +85,11 @@ def parse(text):
 SPY = """<script>(function(){var t=document.querySelector('.toc');if(!t)return;var links=[].slice.call(t.querySelectorAll('a[href^="#"]'));var hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);function on(){var y=window.scrollY+140,cur=hs[0];hs.forEach(function(h){if(h.offsetTop<=y)cur=h;});links.forEach(function(a){a.parentNode.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id);});}window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();})();</script>
 """
 
-# The faces every page paints with. Preloading them means the browser starts fetching
-# while it is still parsing the stylesheet, rather than after it finds the @font-face rule.
-PRELOAD = ("assets/fonts/newsreader-latin-cY9CfjOC.woff2",
-           "assets/fonts/ibm-plex-sans-latin-zYXzKVEl.woff2")
+# The faces every page paints with: Archivo for the header and headings, Newsreader roman for
+# the text. Preloading them means the browser starts fetching while it is still parsing the
+# stylesheet, rather than after it finds the @font-face rule.
+PRELOAD = ("assets/fonts/archivo-latin-k3kQo8UD.woff2",
+           "assets/fonts/newsreader-latin-cY9AfjOC.woff2")
 
 OUT_ROOT = ROOT     # --drafts redirects every page into _preview/ so the real tree is never touched
 NAV_EXTRA = []      # (label, path, section) for pages that declare `nav:`; see main()
@@ -87,7 +98,7 @@ LEDGER_EXTRA = ""   # ledger rows contributed by draft pages, home page only
 
 def filter_counts(body):
     """Keep the ledger's filter counts in step with the rows actually present."""
-    types = re.findall(r'<li data-type="([^"]+)"', body)
+    types = re.findall(r'<li\b[^>]*\bdata-type="([^"]+)"', body)
     if not types:
         return body
     counts = {"all": len(types)}
@@ -153,22 +164,30 @@ def build_one(path):
         extra = extra.strip()
         if extra:
             scripts += f'<script src="{rel}{extra}?v={VER}" defer></script>\n'
+    styles = "".join(f'<link rel="stylesheet" href="{rel}{css.strip()}?v={VER}">\n'
+                     for css in meta.get("styles", "").split(",") if css.strip())
     if section == "home":
         if LEDGER_EXTRA:
             body = body.replace('<li class="year">2026</li>', '<li class="year">2026</li>\n' + LEDGER_EXTRA, 1)
         body = filter_counts(body)
     body, spy = enrich(body)
     scripts += spy
+    # the skip link's target: the work list on the home page, the article everywhere else
+    if section == "home":
+        skip_href, skip_text = "#work", "Skip to the work list"
+    else:
+        skip_href, skip_text = "#main", "Skip to the article"
+        body = re.sub(r"<main\b(?![^>]*\bid=)", '<main id="main"', body, count=1)
     preload = "\n".join(
         f'<link rel="preload" href="{rel}{f}" as="font" type="font/woff2" crossorigin>'
         for f in PRELOAD)
     draft_nav = "".join(
-        '    <a href="{}{}"{}>{}</a>\n'.format(rel, npath, ' aria-current="page"' if section == nsec else "", label)
+        '      <a href="{}{}"{}>{}</a>\n'.format(rel, npath, ' aria-current="page"' if section == nsec else "", label)
         for label, npath, nsec in NAV_EXTRA)
     html = HEAD.format(
         title=meta["title"], description=meta.get("description", ""), url=url, rel=rel, site=SITE, ver=VER,
         cur_work=' aria-current="page"' if section == "work" else "", draft_nav=draft_nav,
-        preload=preload,
+        preload=preload, styles=styles, skip_href=skip_href, skip_text=skip_text,
     ) + body.strip() + FOOT.format(rel=rel, scripts=scripts)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(html, encoding="utf-8", newline="\n")
@@ -177,7 +196,7 @@ def build_one(path):
 def asset_version():
     """Short hash of the shared assets, appended as ?v= so browsers and GitHub Pages never serve a stale stylesheet."""
     h = hashlib.sha1()
-    for name in ("style.css", "charts.js", "live.js"):
+    for name in ("style.css", "charts.js", "live.js", "home.css", "home.js"):
         f = ROOT / name
         if f.exists():
             h.update(f.read_bytes())

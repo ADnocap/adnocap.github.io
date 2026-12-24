@@ -3,7 +3,9 @@
    <script type="application/json"> block by id (data-src). Charts render at the width of their
    container (so text stays 12px on phones) and re-render on resize. Every chart also gets a
    table twin (details.data) after its caption, so no value is reachable only by hover.
-   Formatters can be given by name in JSON: "int", "compact", "money", "pct1", "num". */
+   Formatters can be given by name in JSON: "int", "compact", "money", "pct1", "num".
+   Colours come from style.css: --series (amber, mine), --series-2 (blue), --neutral (grey
+   baselines), --loss (coral), with --line, --muted and --bg for the frame. */
 (function () {
   "use strict";
   const NS = "http://www.w3.org/2000/svg";
@@ -187,7 +189,7 @@
     ax.ticks.forEach(v => svg.appendChild(el("text", { class: "tick", x: x(v), y: H - m.b + 16, "text-anchor": "middle" }, tf(v) + unit)));
     d.categories.forEach((c, i) => {
       const cy = m.t + rowH * (i + 0.5);
-      svg.appendChild(el("line", { x1: x(d.before[i]), x2: x(d.after[i]), y1: cy, y2: cy, stroke: "var(--rule)", "stroke-width": 2 }));
+      svg.appendChild(el("line", { x1: x(d.before[i]), x2: x(d.after[i]), y1: cy, y2: cy, stroke: "var(--line-2)", "stroke-width": 2 }));
       svg.appendChild(el("circle", { class: "dot neutral", cx: x(d.before[i]), cy, r: 5 }));
       svg.appendChild(el("circle", { class: "dot series-1", cx: x(d.after[i]), cy, r: 5 }));
       svg.appendChild(el("text", { class: "label", x: m.l - 10, y: cy + 4, "text-anchor": "end" }, c));

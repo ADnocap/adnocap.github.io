@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e18">
 <title>Alexandre Dalban</title>
 <meta name="description" content="Forecasting models, trading systems and LLM post-training research by Alexandre Dalban, with the results, the caveats and the negative results.">
 <meta property="og:title" content="Alexandre Dalban">
@@ -10,144 +12,199 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adnocap.github.io/">
 <link rel="canonical" href="https://adnocap.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161616'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23fbfbf9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css?v=3c9ce2e7">
-<link rel="preload" href="./assets/fonts/newsreader-latin-cY9CfjOC.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-zYXzKVEl.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var m=/[?&]theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0e18'/%3E%3Cpath d='M6 24 L13 9 L20 24 M9 19 h8 M22 14 h5 M22 19 h5' stroke='%23ede8de' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css?v=bb21c1a6">
+<link rel="stylesheet" href="./home.css?v=bb21c1a6">
+<link rel="preload" href="./assets/fonts/archivo-latin-k3kQo8UD.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/newsreader-latin-cY9AfjOC.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to the work list</a>
 <header class="site-head">
-  <a class="brand" href="./">Alexandre Dalban</a>
-  <nav aria-label="Site">
-    <a href="./#work">Work</a>
-    <a href="./notes/">Notes</a>
-    <a href="./thesis/">Thesis</a>
-  </nav>
-</header>
-<main class="article">
-
-<div class="bio">
-  <img src="assets/img/portrait.jpg" alt="Portrait of Alexandre Dalban" width="720" height="720">
-  <div>
-    <h1>Alexandre Dalban</h1>
-    <dl class="facts">
-      <dt>Now</dt><dd>Based in London. I finish my MSc in Artificial Intelligence at CentraleSupélec, Paris, in November 2026</dd>
-      <dt>Before</dt><dd>Until 16 October I was an applied AI research intern at Siemens in Munich. Before that I did a BS in Mathematics and Computer Science at Boston College, and spent two summers doing alpha research at LeCap Asset Management, a systematic equity hedge fund in London</dd>
-      <dt>Next</dt><dd>I'm looking for full-time roles from November 2026 in London, the US, the EU or Switzerland. I'm a US and EU citizen with UK settled status, so I don't need visa sponsorship in the UK, the US or the EU</dd>
-      <dt>Contact</dt><dd><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a> &middot; <a href="https://github.com/ADnocap">GitHub</a> &middot; <a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a> &middot; <a href="assets/Alexandre_Dalban_CV.pdf">CV</a></dd>
-      <dt>Start with</dt><dd><a href="work/polymarket/">the Polymarket trading system</a>, seven months of strategies with two postmortems and the wallet curve, and <a href="work/phantom/">Phantom</a>, a forecaster I audited in July and corrected in the README</dd>
-    </dl>
+  <div class="wrap">
+    <a class="brand" href="./">Alexandre Dalban</a>
+    <nav aria-label="Site">
+      <a href="./#work">Work</a>
+      <a href="./notes/">Notes</a>
+      <a href="./thesis/">Thesis</a>
+      <a href="./assets/Alexandre_Dalban_CV.pdf">CV</a>
+    </nav>
   </div>
-</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+  <canvas class="pile" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 id="name">Alexandre<br>Dalban</h1>
+      <p class="line">Forecasting models, trading systems and LLM post-training research, with the results, the caveats and the negative results.</p>
+      <p class="reach"><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a><a href="https://github.com/ADnocap">GitHub</a><a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a><a href="assets/Alexandre_Dalban_CV.pdf">CV</a></p>
+    </div>
+    <figure class="plot">
+      <div class="plot-space" id="plot-space"></div>
+      <figcaption>
+        <p class="cap">A simulation on synthetic data, not my results. Like <a href="work/phantom/">Phantom</a>, my forecaster for 362 cryptocurrencies, it predicts a Student-t for each day ahead from 1 to 30, and the future is then drawn from those same distributions. <span class="hint-mouse">Point along the fan to choose the day.</span><span class="hint-touch">Tap along the fan to choose the day.</span></p>
+        <div class="ctl-row">
+          <div class="ctls">
+            <span class="ctl"><label for="hz">Horizon</label><input id="hz" type="range" min="1" max="30" step="1" value="10"><output id="hz-out" for="hz"><span id="hz-v">10</span> days</output></span>
+            <span class="ctl"><label for="nu">Degrees of freedom</label><input id="nu" type="range" min="0" max="1000" step="1" value="15"><output id="nu-out" for="nu"><i class="gk">&nu;</i> = <span id="nu-v">2.1</span></output></span>
+          </div>
+          <dl class="params" aria-label="The forecast being drawn, at the chosen day">
+            <div><dt><i class="gk">&mu;</i></dt><dd><b id="p-mu">&minus;0.76%</b><span>location</span></dd></div>
+            <div><dt><i class="gk">&sigma;</i></dt><dd><b id="p-sig">5.22%</b><span id="p-sig-n">scale, 1.65% &times; &radic;10</span></dd></div>
+            <div><dt><i class="gk">&nu;</i></dt><dd><b id="p-nu">2.1</b><span>tail weight</span></dd></div>
+          </dl>
+        </div>
+        <p class="cover">Over 362 synthetic series like this one, <b id="cov-v">90.0%</b> of the last <span class="n" id="cov-n">21,720</span> realised days fell inside their 90% band, against <span class="nrm">90%</span> nominal.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
-<h2 id="work">Work</h2>
-<div class="filters" role="group" aria-label="Show only one kind of entry">
-  <button type="button" class="on" data-filter="all" aria-pressed="true">All <small>12</small></button>
-  <button type="button" data-filter="work" aria-pressed="false">Work <small>2</small></button>
-  <button type="button" data-filter="research" aria-pressed="false">Research <small>3</small></button>
-  <button type="button" data-filter="project" aria-pressed="false">Projects <small>4</small></button>
-  <button type="button" data-filter="competition" aria-pressed="false">Competitions <small>3</small></button>
-</div>
+<section class="bio wrap" aria-label="About">
+  <div><img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of Alexandre Dalban" width="720" height="720"></div>
+  <dl class="facts">
+    <dt>Now</dt><dd>Based in London. MSc in Artificial Intelligence from CentraleSupélec, Paris, completed in December 2026.</dd>
+    <dt>Before</dt><dd>Applied AI research intern at Siemens in Munich until October 2026. Before that, a BS in Mathematics and Computer Science at Boston College and two summers of alpha research at LeCap Asset Management, a systematic equity hedge fund in London.</dd>
+    <dt>Next</dt><dd>Looking for full-time roles from January 2027 in London, the US, the EU or Switzerland. US and EU citizen with UK settled status: no visa sponsorship needed.</dd>
+    <dt>Start with</dt><dd class="start"><a href="thesis/">Applied AI research intern, Siemens AG, Munich</a><a href="work/phantom/">Phantom, distributional forecasts for 362 cryptocurrencies</a><a href="work/polymarket/">A live trading system on Polymarket</a></dd>
+  </dl>
+</section>
 
-<ol class="ledger">
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="tl-runway" id="runway">
+    <div class="tl-pin" id="pin">
+      <div class="wrap work-head">
+        <h2 id="work-h">Work</h2>
+        <div class="filters" id="filters" role="group" aria-label="Show only one kind of entry">
+          <button type="button" class="on" data-filter="all" aria-pressed="true">All<small>12</small></button>
+          <button type="button" data-filter="work" aria-pressed="false">Work<small>2</small></button>
+          <button type="button" data-filter="research" aria-pressed="false">Research<small>3</small></button>
+          <button type="button" data-filter="project" aria-pressed="false">Projects<small>4</small></button>
+          <button type="button" data-filter="competition" aria-pressed="false">Competitions<small>3</small></button>
+        </div>
+        <div class="view"><button type="button" id="view-btn">View as list</button><a class="skip-tl" href="#after-work">Skip the timeline</a></div>
+      </div>
+      <div class="tl-stage" id="stage">
+        <div class="tl-years" id="tl-years" aria-hidden="true"></div>
+        <div class="tl-move" id="tl-move">
+          <ol class="tl-list" id="tl-list" aria-label="Work, newest first"></ol>
+        </div>
+      </div>
+      <div class="wrap tl-scrub">
+        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position in the work timeline" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+          <div class="axis"></div>
+          <div id="ticks"></div>
+          <div class="head" id="playhead"><span class="dot"></span><span class="now" id="now"></span></div>
+        </div>
+        <p class="scrub-hint">Scroll, drag the axis, or use the arrow keys.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+  <ol class="ledger" id="ledger">
   <li class="year">2026</li>
-  <li data-type="project">
-    <span class="when">Sep<span class="type">project</span></span>
-    <span class="what">
-      <span class="head"><a href="notes/">Notes for quant and AI interviews</a> <span class="chip">published</span></span>
-      <span class="result">A free <b>1,040</b>-page reference I wrote while interviewing, covering probability through derivatives pricing, with 305 worked problems. Fifty-two of them are questions I was actually asked in 2026 assessments and interviews.</span>
-    </span>
+  <li class="entry" data-type="project" data-when="Sep">
+    <p class="when"><span class="d">Sep 2026</span><span class="k">project</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8h30l8 8v30H22z"/><path d="M52 8v8h8"/><path d="M16 12v38h34" opacity=".5"/><path stroke="var(--accent)" d="M44 22H31l7 8-7 8h13"/></svg></div>
+    <div class="head"><h3><a href="notes/">Notes for quant and AI interviews</a></h3><span class="status">published</span></div>
+    <p class="key"><span class="n">1,040</span><span class="u">pages</span></p>
+    <p class="text">A free <b>1,040</b>-page reference I wrote while interviewing, covering probability through derivatives pricing, with 305 worked problems. Fifty-two of them are questions I was actually asked in 2026 assessments and interviews.</p>
   </li>
-  <li data-type="project">
-    <span class="when">Mar →<span class="type">project</span></span>
-    <span class="what">
-      <span class="head"><a href="work/fpl/">Fantasy Premier League, predict and optimise</a> <span class="chip live">live season</span></span>
-      <span class="result">A LightGBM point predictor with a minutes model feeds a mixed-integer optimiser that plans transfers three gameweeks ahead. Chip-free replays of the last three seasons scored <b>2,129</b> to <b>2,467</b> net points. I'm now using it to plan a real entry each week and tracking that on the page.</span>
-    </span>
+  <li class="entry" data-type="project" data-when="Mar →">
+    <p class="when"><span class="d">Mar 2026 →</span><span class="k">project</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="64" height="40" rx="2"/><path d="M40 6v40"/><circle cx="40" cy="26" r="7"/><path d="M8 16h9v20H8M72 16h-9v20h9" opacity=".6"/><g stroke="var(--accent)" stroke-width="3"><path d="M24 14h.01M24 38h.01M30 26h.01M52 20h.01M52 32h.01M60 26h.01"/></g></svg></div>
+    <div class="head"><h3><a href="work/fpl/">Fantasy Premier League, predict and optimise</a></h3><span class="status live">live season</span></div>
+    <p class="key"><span class="n">2,129–2,467</span><span class="u">net points in replays</span></p>
+    <p class="text">A LightGBM point predictor with a minutes model feeds a mixed-integer optimiser that plans transfers three gameweeks ahead. Chip-free replays of the last three seasons scored <b>2,129</b> to <b>2,467</b> net points. I'm now using it to plan a real entry each week and tracking that on the page.</p>
   </li>
-  <li data-type="competition">
-    <span class="when">Jul<span class="type">hackathon</span></span>
-    <span class="what">
-      <span class="head"><span class="title">Counterproof, a venture-diligence engine</span> <span class="chip">demo shipped</span></span>
-      <span class="result">It scores founder claims by the evidence that should exist if they were true, and prices absence with a likelihood ratio over an append-only ledger. Team of three, 21-hour sprint. There's a <a href="https://adnocap.github.io/counterproof/">static demo</a> on fixture data.</span>
-    </span>
+  <li class="entry" data-type="competition" data-when="Jul">
+    <p class="when"><span class="d">Jul 2026</span><span class="k">hackathon</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 8v36M26 44h28"/><path d="M14 16h52"/><path d="M14 16 8 30h12zM66 16l-6 14h12z"/><path stroke="var(--accent2)" d="M8 30c2 5 10 5 12 0"/><path stroke="var(--accent)" d="M60 30c2 5 10 5 12 0"/></svg></div>
+    <div class="head"><h3>Counterproof, a venture-diligence engine</h3><span class="status">demo shipped</span></div>
+    <p class="key"><span class="n">21 h</span><span class="u">sprint, team of three</span></p>
+    <p class="text">It scores founder claims by the evidence that should exist if they were true, and prices absence with a likelihood ratio over an append-only ledger. Team of three, 21-hour sprint. There's a <a href="https://adnocap.github.io/counterproof/">static demo</a> on fixture data.</p>
   </li>
-  <li data-type="work">
-    <span class="when">May–Oct<span class="type">work</span></span>
-    <span class="what">
-      <span class="head"><a href="thesis/">Applied AI research intern, Siemens AG, Munich</a> <span class="chip">done</span></span>
-      <span class="result">I worked on a step CAM engineers still do by hand, deciding which faces of a CAD part form one machining feature. On real industrial parts, a face-pair classifier went from <b>51%</b> to <b>76%</b> of features recovered exactly, mostly through better labels. On a separate set of 119 held-out parts, an LLM agent inside Siemens NX with nothing trained for the task got 77%, against 61% for the classifier. The write-up is my MSc thesis.</span>
-    </span>
+  <li class="entry" data-type="work" data-when="May–Oct">
+    <p class="when"><span class="d">May–Oct 2026</span><span class="k">work</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l12-10h36l12 10v20z"/><path d="M10 20h60" opacity=".5"/><circle stroke="var(--accent)" cx="26" cy="30" r="5"/><circle stroke="var(--accent)" cx="54" cy="30" r="5"/><rect stroke="var(--accent2)" x="34" y="25" width="12" height="10" rx="1"/></svg></div>
+    <div class="head"><h3><a href="thesis/">Applied AI research intern, Siemens AG, Munich</a></h3><span class="status">done</span></div>
+    <p class="key"><span class="n">51% → 76%</span><span class="u">features recovered exactly</span></p>
+    <p class="text">I worked on a step CAM engineers still do by hand, deciding which faces of a CAD part form one machining feature. On real industrial parts, a face-pair classifier went from <b>51%</b> to <b>76%</b> of features recovered exactly, mostly through better labels. On a separate set of 119 held-out parts, an LLM agent inside Siemens NX with nothing trained for the task got 77%, against 61% for the classifier. The write-up is my MSc thesis.</p>
   </li>
-  <li data-type="research">
-    <span class="when">Apr<span class="type">research</span></span>
-    <span class="what">
-      <span class="head"><a href="work/phantom/">Phantom, distributional forecasts for 362 cryptocurrencies</a> <span class="chip">audited</span></span>
-      <span class="result">It's a 31.7M-parameter Transformer that predicts Student-t distributions, with an out-of-sample rank IC of <b>0.124</b> at 10 days, positive in 15 of 15 months. I audited it in July and found the Sharpe I'd reported was inflated by about √10, so I corrected it in the README and left the old numbers up as errata.</span>
-    </span>
+  <li class="entry" data-type="research" data-when="Apr">
+    <p class="when"><span class="d">Apr 2026</span><span class="k">research</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 44h68"/><path stroke="var(--accent)" d="M6 42c14 0 18-2 24-16 4-10 6-16 10-16s6 6 10 16c6 14 10 16 24 16"/><path d="M40 10v34" stroke-dasharray="2 3" opacity=".6"/><path stroke="var(--accent2)" d="M20 44v-6M60 44v-6"/></svg></div>
+    <div class="head"><h3><a href="work/phantom/">Phantom, distributional forecasts for 362 cryptocurrencies</a></h3><span class="status">audited</span></div>
+    <p class="key"><span class="n">0.124</span><span class="u">rank IC at 10 days</span></p>
+    <p class="text">It's a 31.7M-parameter Transformer that predicts Student-t distributions, with an out-of-sample rank IC of <b>0.124</b> at 10 days, positive in 15 of 15 months. I audited it in July and found the Sharpe I'd reported was inflated by about √10, so I corrected it in the README and left the old numbers up as errata.</p>
   </li>
-  <li data-type="competition">
-    <span class="when">Apr<span class="type">competition</span></span>
-    <span class="what">
-      <span class="head"><a href="work/imc-prosperity/">IMC Prosperity 4</a> <span class="chip">done</span></span>
-      <span class="result">Our team of three finished at rank <b>458</b> of 18,803 teams (Finalist Crew). A market simulator, written in Rust with Claude Code, reproduced the round-1 bots' quoting rules at 99 to 100% exact match, and there are five documented dead ends.</span>
-    </span>
+  <li class="entry" data-type="competition" data-when="Apr">
+    <p class="when"><span class="d">Apr 2026</span><span class="k">competition</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 6v40" opacity=".5"/><g stroke="var(--accent)"><path d="M38 12H22M38 20H14M38 28H26M38 36H18"/></g><g stroke="var(--accent2)"><path d="M42 16h18M42 24h10M42 32h24M42 40h14"/></g></svg></div>
+    <div class="head"><h3><a href="work/imc-prosperity/">IMC Prosperity 4</a></h3><span class="status">done</span></div>
+    <p class="key"><span class="n">458</span><span class="u">of 18,803 teams</span></p>
+    <p class="text">Our team of three finished at rank <b>458</b> of 18,803 teams (Finalist Crew). A market simulator, written in Rust with Claude Code, reproduced the round-1 bots' quoting rules at 99 to 100% exact match, and there are five documented dead ends.</p>
   </li>
-  <li data-type="project">
-    <span class="when">Dec 25–Jun 26<span class="type">project</span></span>
-    <span class="what">
-      <span class="head"><a href="work/polymarket/">A live trading system on Polymarket</a> <span class="chip">wound down</span></span>
-      <span class="result">My collaborator and I built it and ran it on personal capital for seven months, through two generations and a rewrite. The first priced daily crypto markets off the Deribit options surface. The second pressed the favourite on 15-minute markets, which made <b>3,037</b> trades in 18 days at a 78.0% win rate. It traded <b>$260k</b> of volume across 6,213 markets to finish $155 up, and there are two postmortems.</span>
-    </span>
+  <li class="entry" data-type="project" data-when="Dec 25–Jun 26">
+    <p class="when"><span class="d">Dec 25–Jun 26</span><span class="k">project</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v40h66"/><path d="M8 30h66" stroke-dasharray="2 3" opacity=".5"/><path stroke="var(--accent)" d="M8 30l6-4 5 8 6-10 5 12 6-9 5 5 6-7 5 9 6-8 5 3 5-2"/><circle stroke="var(--accent2)" cx="74" cy="27" r="2.5"/></svg></div>
+    <div class="head"><h3><a href="work/polymarket/">A live trading system on Polymarket</a></h3><span class="status">wound down</span></div>
+    <p class="key"><span class="n">+$155</span><span class="u">on $260k traded</span></p>
+    <p class="text">My collaborator and I built it and ran it on personal capital for seven months, through two generations and a rewrite. The first priced daily crypto markets off the Deribit options surface. The second pressed the favourite on 15-minute markets, which made <b>3,037</b> trades in 18 days at a 78.0% win rate. It traded <b>$260k</b> of volume across 6,213 markets to finish $155 up, and there are two postmortems.</p>
   </li>
-  <li data-type="competition">
-    <span class="when">Feb<span class="type">hackathon</span></span>
-    <span class="what">
-      <span class="head"><a href="https://github.com/alidor4702/DeFi-Sentinel">DeFi Sentinel, HackEurope</a> <span class="chip">2nd place</span></span>
-      <span class="result">We took <b>2nd place</b> in the Solana challenge with a rug-pull detector for new Solana tokens. It was a team project, and I built the live-data collectors and the first backend. My teammate's best model (AUC 0.9995) drew 89% of its importance from deployer history, which doesn't exist when a new token is scanned, so we shipped the restricted one instead.</span>
-    </span>
+  <li class="entry" data-type="competition" data-when="Feb">
+    <p class="when"><span class="d">Feb 2026</span><span class="k">hackathon</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 6 62 14v12c0 12-9 18-22 22-13-4-22-10-22-22V14z"/><circle stroke="var(--accent)" cx="40" cy="26" r="8"/><path stroke="var(--accent2)" d="m36 26 3 3 6-6"/></svg></div>
+    <div class="head"><h3><a href="https://github.com/alidor4702/DeFi-Sentinel">DeFi Sentinel, HackEurope</a></h3><span class="status">2nd place</span></div>
+    <p class="key"><span class="n">2nd</span><span class="u">Solana challenge</span></p>
+    <p class="text">We took <b>2nd place</b> in the Solana challenge with a rug-pull detector for new Solana tokens. It was a team project, and I built the live-data collectors and the first backend. My teammate's best model (AUC 0.9995) drew 89% of its importance from deployer history, which doesn't exist when a new token is scanned, so we shipped the restricted one instead.</p>
   </li>
-  <li data-type="project">
-    <span class="when">Feb<span class="type">dataset</span></span>
-    <span class="what">
-      <span class="head"><a href="https://github.com/ADnocap/taut-arb-backtest">taut-arb-backtest, an open dataset</a> <span class="chip">public</span></span>
-      <span class="result">The repo holds <b>30,180</b> settled Polymarket crypto markets with 1.1M price observations, plus 5,171 sports events aligned to de-vigged Pinnacle odds. It's data only.</span>
-    </span>
+  <li class="entry" data-type="project" data-when="Feb">
+    <p class="when"><span class="d">Feb 2026</span><span class="k">dataset</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="40" cy="12" rx="22" ry="6"/><path d="M18 12v28c0 3 10 6 22 6s22-3 22-6V12"/><path stroke="var(--accent)" d="M18 22c0 3 10 6 22 6s22-3 22-6"/><path stroke="var(--accent2)" d="M18 31c0 3 10 6 22 6s22-3 22-6"/></svg></div>
+    <div class="head"><h3><a href="https://github.com/ADnocap/taut-arb-backtest">taut-arb-backtest, an open dataset</a></h3><span class="status">public</span></div>
+    <p class="key"><span class="n">30,180</span><span class="u">settled markets</span></p>
+    <p class="text">The repo holds <b>30,180</b> settled Polymarket crypto markets with 1.1M price observations, plus 5,171 sports events aligned to de-vigged Pinnacle odds. It's data only.</p>
   </li>
-  <li data-type="research">
-    <span class="when">Oct 25–Apr 26<span class="type">research</span></span>
-    <span class="what">
-      <span class="head"><a href="work/reliability-llm/">A domain-specific LLM for reliability engineering</a> <span class="chip">done</span></span>
-      <span class="result">We fine-tuned Qwen3-8B on 866 verified question-answer pairs bootstrapped from 56 textbook problems. Under 10-fold cross-validation it went from <b>63.6% to 82.2%</b> (p = 0.002), but that's in-distribution, and on a 54-question holdout it did worse than the base model. It's a joint project.</span>
-    </span>
+  <li class="entry" data-type="research" data-when="Oct 25–Apr 26">
+    <p class="when"><span class="d">Oct 25–Apr 26</span><span class="k">research</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="5" width="20" height="10" rx="1"/><path d="M40 15v7M20 22h40M20 22v6M60 22v6"/><rect stroke="var(--accent)" x="10" y="28" width="20" height="10" rx="1"/><rect stroke="var(--accent2)" x="50" y="28" width="20" height="10" rx="1"/><path d="M14 38v8M26 38v8M54 38v8M66 38v8" opacity=".6"/></svg></div>
+    <div class="head"><h3><a href="work/reliability-llm/">A domain-specific LLM for reliability engineering</a></h3><span class="status">done</span></div>
+    <p class="key"><span class="n">63.6% → 82.2%</span><span class="u">in-distribution accuracy</span></p>
+    <p class="text">We fine-tuned Qwen3-8B on 866 verified question-answer pairs bootstrapped from 56 textbook problems. Under 10-fold cross-validation it went from <b>63.6% to 82.2%</b> (p = 0.002), but that's in-distribution, and on a 54-question holdout it did worse than the base model. It's a joint project.</p>
   </li>
 
   <li class="year">2025</li>
-  <li data-type="work">
-    <span class="when">2024–25<span class="type">work</span></span>
-    <span class="what">
-      <span class="head"><span class="title">Quantitative finance intern, LeCap Asset Management, London</span> <span class="chip">two summers</span></span>
-      <span class="result">I validated <b>100+</b> alpha signals for a systematic equity strategy and built the weekly reporting that scores 150+ signals on 8 metrics. The best forecasting model reached 54% daily directional accuracy, against a coin-flip baseline near 50%.</span>
-    </span>
+  <li class="entry" data-type="work" data-when="2024–25">
+    <p class="when"><span class="d">2024–25</span><span class="k">work</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 46h66"/><g stroke="var(--accent)"><path d="M14 46V30M24 46V18M34 46V34"/></g><g stroke="var(--accent2)"><path d="M44 46V24M54 46V38"/></g><g stroke="var(--accent)"><path d="M64 46V12"/></g><path d="M10 14l12-4 10 8 12-6 10 10 14-14" opacity=".5"/></svg></div>
+    <div class="head"><h3>Quantitative finance intern, LeCap Asset Management, London</h3><span class="status">two summers</span></div>
+    <p class="key"><span class="n">100+</span><span class="u">alpha signals validated</span></p>
+    <p class="text">I validated <b>100+</b> alpha signals for a systematic equity strategy and built the weekly reporting that scores 150+ signals on 8 metrics. The best forecasting model reached 54% daily directional accuracy, against a coin-flip baseline near 50%.</p>
   </li>
 
   <li class="year">2024</li>
-  <li data-type="research">
-    <span class="when">Sep–Dec<span class="type">coursework</span></span>
-    <span class="what">
-      <span class="head"><span class="title">TensorTalk, zero-shot voice cloning</span> <span class="chip">done</span></span>
-      <span class="result">Training-free voice conversion from WavLM features, with nearest-neighbour matching and a HiFi-GAN vocoder. Team of four at Boston College. I'm first author on the write-up.</span>
-    </span>
+  <li class="entry" data-type="research" data-when="Sep–Dec">
+    <p class="when"><span class="d">Sep–Dec 2024</span><span class="k">coursework</span></p>
+    <div class="sk"><svg viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26h4"/><g stroke="var(--accent)"><path d="M14 20v12M20 12v28M26 18v16M32 8v36M38 16v20"/></g><g stroke="var(--accent2)"><path d="M46 20v12M52 10v32M58 18v16M64 14v24M70 22v8"/></g></svg></div>
+    <div class="head"><h3>TensorTalk, zero-shot voice cloning</h3><span class="status">done</span></div>
+    <p class="text">Training-free voice conversion from WavLM features, with nearest-neighbour matching and a HiFi-GAN vocoder. Team of four at Boston College. I'm first author on the write-up.</p>
   </li>
-</ol>
-
-<script>(function(){var g=document.querySelector(".filters");if(!g)return;var rows=[].slice.call(document.querySelectorAll(".ledger li[data-type]")),years=[].slice.call(document.querySelectorAll(".ledger li.year")),btns=[].slice.call(g.querySelectorAll("button"));function apply(f){btns.forEach(function(x){var on=x.getAttribute("data-filter")===f;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");});rows.forEach(function(r){r.hidden=!(f==="all"||r.getAttribute("data-type")===f);});years.forEach(function(y){var n=y.nextElementSibling,any=false;while(n&&!n.classList.contains("year")){if(!n.hidden)any=true;n=n.nextElementSibling;}y.hidden=!any;});}g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var f=b.getAttribute("data-filter");apply(f);if(history.replaceState)history.replaceState(null,"",f==="all"?location.pathname+location.search:"#kind="+f);});var m=/^#kind=(work|research|project|competition)$/.exec(location.hash);if(m)apply(m[1]);})();</script>
+  </ol>
+  </div>
+  <span id="after-work" tabindex="-1"></span>
+</section>
 </main>
 <footer class="site-foot">
-  <span>Alexandre Dalban &middot; <a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a></span>
-  <span><a href="https://github.com/ADnocap">GitHub</a> &middot; <a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a> &middot; <a href="./assets/Alexandre_Dalban_CV.pdf">CV</a></span>
+  <div class="wrap">
+    <span>Alexandre Dalban</span>
+    <nav aria-label="Contact"><a href="mailto:alexandre.dalban@gmail.com">alexandre.dalban@gmail.com</a><a href="https://github.com/ADnocap">GitHub</a><a href="https://www.linkedin.com/in/alexdalban">LinkedIn</a><a href="./assets/Alexandre_Dalban_CV.pdf">CV</a></nav>
+  </div>
 </footer>
+<script src="./home.js?v=bb21c1a6" defer></script>
 
 </body>
 </html>

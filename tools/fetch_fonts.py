@@ -29,12 +29,15 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # Dropping cyrillic, greek and vietnamese removes faces we would never serve.
 SUBSETS = {"latin", "latin-ext"}
 
-# Weights and axis ranges the stylesheet uses: 400/500/600, italic for <em>, and
-# Newsreader's optical-size axis between 18 and 40 (see font-variation-settings).
-QUERY = ("family=Newsreader:ital,opsz,wght@0,18..40,400;0,18..40,500;0,18..40,600;"
-         "1,18..40,400;1,18..40,500"
-         "&family=IBM+Plex+Sans:wght@400;500;600"
+# Axis ranges the stylesheets use, and no more:
+#   Archivo (headings and interface): width 100 to 125% (font-stretch) and weight 400 to 700.
+#   Newsreader (text): roman and italic, optical size 6 to 72 (font-optical-sizing: auto
+#     picks it from the font size) and weight 400 to 600.
+#   IBM Plex Mono (numbers, dates): 400 and 500.
+# Each variable family comes back as one file per subset and style, however many weights use it.
+QUERY = ("family=Archivo:wdth,wght@100..125,400..700"
          "&family=IBM+Plex+Mono:wght@400;500"
+         "&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600"
          "&display=swap")
 
 
@@ -86,11 +89,17 @@ def main():
         sheet = block + "\n\n" + sheet
     css_path.write_text(sheet, encoding="utf-8", newline="\n")
 
+    # Faces the query no longer asks for would otherwise sit in the repo unused.
+    for old in sorted(OUT.glob("*.woff2")):
+        if old.name not in seen.values():
+            old.unlink()
+            print(f"  removed {old.name} (no longer used)")
+
     print(f"\n{len(seen)} files, {total:,} bytes -> assets/fonts/")
     print(f"{len(kept)} @font-face rules spliced into style.css")
     # A browser only fetches a face whose unicode-range and style the page actually uses,
     # so an English page pulls the latin files and leaves latin-ext on the shelf.
-    latin = sum((OUT / n).stat().st_size for n in seen.values() if "-latin-" in n)
+    latin = sum((OUT / n).stat().st_size for n in seen.values() if "-latin-" in n and "-latin-ext-" not in n)
     print(f"of which latin only (what an English page fetches): {latin:,} bytes")
     return 0
 
